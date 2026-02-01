@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dpyvvnof0j61v"]
+
+[ext_resource type="Texture2D" uid="uid://c5v1f2g7v5t0" path="res://art/enemyFlyingAlt_1.png" id="1_3yqyl"]
+[ext_resource type="Script" uid="uid://crri68326qbhv" path="res://enemy.gd" id="1_wujgv"]
+[ext_resource type="Texture2D" uid="uid://d0amyghpswsbq" path="res://art/enemyFlyingAlt_2.png" id="2_wujgv"]
+[ext_resource type="Texture2D" uid="uid://6crbweoa7jxt" path="res://art/enemySwimming_1.png" id="3_hb8ge"]
+[ext_resource type="Texture2D" uid="uid://dw7uaaevjwc1c" path="res://art/enemySwimming_2.png" id="4_e1ltt"]
+[ext_resource type="Texture2D" uid="uid://cch5rub8omath" path="res://art/enemyWalking_1.png" id="5_dxifv"]
+[ext_resource type="Texture2D" uid="uid://c1x7yag5xtmgr" path="res://art/enemyWalking_2.png" id="6_pwjut"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n0g06"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3yqyl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wujgv")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_hb8ge")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_e1ltt")
+}],
+"loop": true,
+"name": &"swim",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_dxifv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_pwjut")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hb8ge"]
+
+[node name="enemy" type="Area2D" unique_id=1195065840]
+script = ExtResource("1_wujgv")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1562281392]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_n0g06")
+animation = &"fly"
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1689213326]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=849517149]
+scale = Vector2(3.5, 3.5)
+shape = SubResource("CapsuleShape2D_hb8ge")

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cio1sgcnk3eci"]
+
+[ext_resource type="Script" uid="uid://bfvq6pobqyjyv" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://5uhet4qlepjf" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b7f2arcjldyqv" path="res://hud.tscn" id="3_h2yge"]
+[ext_resource type="AudioStream" uid="uid://ceomhnjh3ar2i" path="res://art/House In a Forest Loop.ogg" id="4_lquwl"]
+[ext_resource type="AudioStream" uid="uid://diearky257d0f" path="res://art/gameover.wav" id="5_7mycd"]
+
+[sub_resource type="Curve2D" id="Curve2D_ig7tw"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 0)
+}
+point_count = 4
+
+[node name="Main" type="Node" unique_id=1306231944]
+script = ExtResource("1_0xm2m")
+
+[node name="player" parent="." unique_id=936212116 instance=ExtResource("1_ig7tw")]
+visible = false
+
+[node name="MobTimer" type="Timer" parent="." unique_id=418207401]
+wait_time = 0.5
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=1892789499]
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1198560015]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=496532356]
+position = Vector2(240, 450)
+
+[node name="Path2D" type="Path2D" parent="." unique_id=129262422]
+curve = SubResource("Curve2D_ig7tw")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=30198978]
+
+[node name="HUD" parent="." unique_id=1696099841 instance=ExtResource("3_h2yge")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1416979838]
+stream = ExtResource("4_lquwl")
+parameters/looping = true
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=447352223]
+stream = ExtResource("5_7mycd")
